@@ -1,0 +1,1 @@
+{"name":"git-sem-medo","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build","test":"node --test"},"dependencies":{"@isomorphic-git/lightning-fs":"4.10.5","buffer":"6.0.3","isomorphic-git":"1.45.7"},"devDependencies":{"vite":"8.4.2"}}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pratique commits, branches e merges em um repositório Git de treino, direto no navegador.">
+  <meta name="theme-color" content="#f7f6f2">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <title>Git sem Medo</title>
+  <script type="module" crossorigin src="./assets/index-g4QmKwnR.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C9IwwqCS.css">
+</head>
+<body>
+  <header class="top shell">
+    <a class="brand" href="./" aria-label="Página inicial do Git sem Medo"><img src="./mark.svg" alt="" width="32" height="32"> Git sem Medo</a>
+    <span class="top-line"></span>
+    <button class="quiet" id="reset" type="button" disabled><span aria-hidden="true">⟳</span> Reiniciar</button>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <h1>Pratique Git sem medo.</h1>
+      <p>Um repositório de treino, direto no navegador.</p>
+    </div>
+    <div class="workbench">
+      <div class="controls">
+        <section class="panel trail" aria-labelledby="trail-title">
+          <h2 id="trail-title">Trilha de prática</h2>
+          <p class="section-note">Siga os passos para praticar o fluxo básico do Git.</p>
+          <ol id="steps">
+            <li><button data-mode="commit" type="button"><span class="step-icon">1</span><span><strong>Faça um commit</strong><small>Edite uma frase no README e registre a mudança.</small></span><span aria-hidden="true">›</span></button></li>
+            <li><button data-mode="branch" type="button"><span class="step-icon">2</span><span><strong>Crie uma branch</strong><small>Crie uma ramificação. Nela, edite ideias.md e faça um commit.</small></span><span aria-hidden="true">›</span></button></li>
+            <li><button data-mode="switch" type="button"><span class="step-icon">3</span><span><strong>Volte à <code>main</code></strong><small>Compare o arquivo antes e depois de trocar de branch.</small></span><span aria-hidden="true">›</span></button></li>
+            <li><button data-mode="merge" type="button"><span class="step-icon">4</span><span><strong>Junte as branches</strong><small>Na main, traga a mudança feita na outra branch.</small></span><span aria-hidden="true">›</span></button></li>
+          </ol>
+        </section>
+        <section class="panel commands" id="commands" aria-labelledby="command-title">
+          <h2 id="command-title" tabindex="-1">Comandos</h2>
+          <p class="section-note">O terminal mostra o equivalente no Git.</p>
+          <div id="modes" class="mode-bar" aria-label="Escolher comando">
+            <button type="button" data-mode="commit" aria-pressed="true">Commit</button>
+            <button type="button" data-mode="branch" aria-pressed="false">Branch</button>
+            <button type="button" data-mode="switch" aria-pressed="false">Trocar</button>
+            <button type="button" data-mode="merge" aria-pressed="false">Merge</button>
+          </div>
+          <fieldset id="inputs" disabled>
+            <div class="command-panel" id="commit-panel">
+              <form id="commit-form">
+                <label for="file">Arquivo de treino</label>
+                <select id="file" name="file"><option>README.md</option><option>notas.md</option><option>ideias.md</option></select>
+                <label for="editor">Conteúdo do arquivo</label>
+                <textarea id="editor" name="editor" rows="4" maxlength="10000" spellcheck="false"></textarea>
+                <label for="message">Mensagem do commit</label>
+                <input id="message" name="message" maxlength="80" required placeholder="Ex.: descreve o projeto">
+                <button class="primary" type="submit">Fazer commit</button>
+              </form>
+            </div>
+            <div class="command-panel" id="branch-panel" hidden>
+              <form id="branch-form">
+                <label for="branch-name">Nome da nova branch</label>
+                <input id="branch-name" name="branch" placeholder="Ex.: minha-ideia" maxlength="28" required autocapitalize="none" spellcheck="false">
+                <small>A nova branch começa no commit atual. Você muda para ela na hora.</small>
+                <button type="submit" class="primary">Criar e trocar</button>
+              </form>
+            </div>
+            <div class="command-panel" id="switch-panel" hidden>
+              <form id="switch-form">
+                <label for="switch-target">Branch de destino</label>
+                <select id="switch-target" required></select>
+                <button type="submit" class="primary">Trocar de branch</button>
+              </form>
+            </div>
+            <div class="command-panel" id="merge-panel" hidden>
+              <form id="merge-form">
+                <label for="merge-source">Branch que você quer trazer</label>
+                <select id="merge-source" required></select>
+                <small>O merge traz as mudanças para a branch atual e cria um commit com dois pais.</small>
+                <button type="submit" class="primary">Fazer merge</button>
+              </form>
+            </div>
+          </fieldset>
+          <p id="status" role="status">Preparando seu repositório…</p>
+        </section>
+      </div>
+      <div class="observations">
+        <section class="panel history" aria-labelledby="history-title">
+          <div class="section-top">
+            <h2 id="history-title">Histórico visual</h2>
+            <p class="current"><span></span> Branch atual: <strong id="current">…</strong></p>
+          </div>
+          <p class="section-note">Veja como as branches se separam e se juntam. Selecione um commit para ver os detalhes.</p>
+          <div class="graph-window" id="graph-window" tabindex="0" aria-label="Grafo rolável de commits">
+            <svg id="graph" role="img" aria-label="Grafo do histórico de commits" width="100%" height="230"></svg>
+          </div>
+          <p class="graph-key"><span><i></i> main</span><span><i></i> outras branches</span></p>
+          <label class="inspect-label" for="commits">Inspecionar commit</label>
+          <select id="commits"></select>
+          <p id="commit-details" class="commit-details"></p>
+        </section>
+        <section class="panel terminal" aria-labelledby="terminal-title">
+          <h2 id="terminal-title">Terminal do treino</h2>
+          <p class="section-note">Comandos e resultados do seu repositório de treino.</p>
+          <div id="log" class="console" role="log" aria-label="Comandos Git executados" tabindex="0"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="shell footer">
+    <span>Sem login, sem acesso aos seus repositórios. O treino fica neste navegador.</span>
+    <a href="https://github.com/leoportogtr86/git-sem-medo">Código no GitHub ↗</a>
+  </footer>
+  <dialog id="reset-dialog">
+    <form method="dialog">
+      <h2>Reiniciar o laboratório?</h2>
+      <p>Isso apaga apenas os commits e as branches deste ambiente de treino.</p>
+      <div class="dialog-actions"><button value="cancel" class="quiet" autofocus>Cancelar</button><button value="reset" class="primary">Reiniciar treino</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
