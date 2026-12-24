@@ -69,3 +69,16 @@ dialog::backdrop{background:#14211b80}
 dialog p{margin:7px 0 16px}
 .dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 @media(max-width:740px){.shell{width:calc(100% - 28px)}.top{gap:10px;padding-block:14px}.brand{font-size:1.18rem;gap:6px}.brand img{width:25px}.intro{margin:16px 0 22px}.workbench{display:flex;flex-direction:column}.panel{padding:13px}.trail li button{gap:8px}.section-note{font-size:.88rem}}
+
+/* Visual polish: prefer readable instructions and comfortable control targets. */
+.intro h1 { text-wrap: balance; line-height: 1.12; letter-spacing: -.045em; }
+.panel { border-radius: 10px; }
+.trail small, .commands small { font-size: .875rem; line-height: 1.45; }
+.mode-bar button, .quiet, .primary { min-height: 44px; }
+.commands input, .commands select, .commands textarea, .history select { min-height: 44px; }
+.graph-window { background: radial-gradient(#d9dfd7 1px, transparent 1px) 0 0/18px 18px; }
+.graph-key { flex-wrap: wrap; gap: 6px 16px; }
+@media (max-width: 740px) {
+  .commands input, .commands select, .commands textarea, .history select { font-size: 1rem; }
+  .top { flex-wrap: wrap; }
+}
